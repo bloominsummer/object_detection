@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Object Detector — Teachable Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="badge">AI · COMPUTER VISION</div>
+    <h1>Object<br/><span>Detector</span></h1>
+    <p class="subtitle">Powered by Google Teachable Machine · TensorFlow.js</p>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <!-- Webcam Card -->
+    <div class="card webcam-card">
+      <div class="card-label">LIVE FEED</div>
+      <div id="webcam-container">
+        <div class="cam-placeholder" id="cam-placeholder">
+          <div class="cam-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M15 10l4.553-2.276A1 1 0 0121 8.723v6.554a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+            </svg>
+          </div>
+          <p>Klik <strong>START</strong> untuk mengaktifkan kamera</p>
+        </div>
+      </div>
+      <div class="scan-line" id="scan-line"></div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+
+      <!-- Result Card -->
+      <div class="card result-card">
+        <div class="card-label">DETEKSI OBJEK</div>
+        <div id="label-container"></div>
+        <div class="no-result" id="no-result">Belum ada prediksi</div>
+      </div>
+
+      <!-- Top Prediction -->
+      <div class="card top-card">
+        <div class="card-label">PREDIKSI UTAMA</div>
+        <div class="top-result" id="top-result">
+          <span class="top-name">—</span>
+          <span class="top-pct">0%</span>
+        </div>
+        <div class="confidence-bar-wrap">
+          <div class="confidence-bar" id="confidence-bar"></div>
+        </div>
+      </div>
+
+      <!-- Start Button -->
+      <button id="start-btn" onclick="init()">
+        <span class="btn-dot"></span>
+        START DETECTION
+      </button>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
